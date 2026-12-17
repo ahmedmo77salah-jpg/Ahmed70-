@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أحمد 70 — عروض وألعاب</title>
+<meta name="description" content="ألعاب مجانية دلوقتي من Epic وأرخص سعر لأي لعبة في المتاجر.">
+<meta name="theme-color" content="#0a0e13">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+  :root{
+    --bg:#0a0e13; --card:#121822; --card2:#161e2a; --line:#1f2937;
+    --txt:#e8eef7; --dim:#94a3b8; --accent:#7c5cff; --accent2:#22d3a6;
+    --red:#f87171; --amber:#fbbf24; --green:#34d399;
+    --r:16px;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--txt);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Tahoma,"Noto Kufi Arabic",sans-serif;
+    font-size:16px; line-height:1.5;
+    -webkit-tap-highlight-color:transparent;
+    padding-bottom:32px;
+  }
+  a{color:inherit}
+  img{display:block;max-width:100%}
+  .wrap{max-width:720px;margin:0 auto;padding:0 14px}
+
+  header{
+    position:sticky;top:0;z-index:20;
+    background:rgba(10,14,19,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    padding:10px 0 12px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .logo{
+    width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:grid;place-items:center;font-weight:800;font-size:14px;color:#08101a;
+  }
+  .brand h1{font-size:17px;margin:0;font-weight:800;letter-spacing:.2px}
+  .brand small{display:block;font-size:11px;color:var(--dim);font-weight:500}
+
+  form.search{position:relative;display:flex}
+  form.search input{
+    width:100%;padding:13px 44px 13px 44px;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    color:var(--txt);font-size:16px;font-family:inherit;outline:none;
+  }
+  form.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,92,255,.18)}
+  form.search input::placeholder{color:#64748b}
+  form.search input::-webkit-search-cancel-button,
+  form.search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+  .icon-btn{
+    position:absolute;top:50%;transform:translateY(-50%);
+    background:none;border:0;color:var(--dim);font-size:18px;
+    width:40px;height:40px;display:grid;place-items:center;cursor:pointer;
+  }
+  #clearBtn{left:2px}
+  .search-ico{right:4px;pointer-events:none}
+
+  .toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+  .chip-btn{
+    background:var(--card);border:1px solid var(--line);color:var(--dim);
+    font-family:inherit;font-size:12px;padding:6px 10px;border-radius:999px;cursor:pointer;
+  }
+  .chip-btn[aria-pressed="true"]{color:var(--txt);border-color:#334155}
+  .meta{font-size:11px;color:#64748b}
+
+  h2{font-size:18px;margin:22px 0 4px;font-weight:800}
+  .sub{font-size:12px;color:var(--dim);margin:0 0 12px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+  @media (min-width:560px){ .grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))} }
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+    overflow:hidden;display:flex;flex-direction:column;
+  }
+  .thumb{position:relative;aspect-ratio:16/9;background:var(--card2);overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover}
+  .thumb .ph{position:absolute;inset:0;display:grid;place-items:center;color:#334155;font-size:26px;background:var(--card2)}
+  body.noimg .thumb img{display:none}
+  .chip{
+    position:absolute;bottom:8px;inset-inline-start:8px;
+    background:rgba(6,10,16,.82);border:1px solid var(--line);
+    font-size:11px;padding:3px 8px;border-radius:999px;font-weight:700;
+  }
+  .chip.store{top:8px;bottom:auto;inset-inline-start:auto;inset-inline-end:8px;color:#cbd5e1;background:rgba(6,10,16,.86);font-weight:600}
+  .chip.hot{color:#fecaca;border-color:#7f1d1d;background:rgba(60,10,10,.85)}
+  .chip.warn{color:#fde68a;border-color:#78350f;background:rgba(60,40,5,.85)}
+  .chip.ok{color:#bbf7d0;border-color:#14532d;background:rgba(6,40,24,.85)}
+  .body{padding:10px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .name{font-size:14px;font-weight:700;margin:0;line-height:1.35;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .rowline{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto}
+  .price{font-weight:800;font-size:15px;color:var(--accent2)}
+  .price small{color:var(--dim);font-weight:500;font-size:11px;display:block;line-height:1.4}
+  .free-tag{font-weight:800;font-size:16px;color:var(--accent2)}
+  .old{color:#64748b;text-decoration:line-through;font-size:12px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    background:linear-gradient(135deg,var(--accent),#5b3ff0);color:#fff;
+    border:0;border-radius:11px;padding:9px 12px;font-family:inherit;font-size:13px;
+    font-weight:700;text-decoration:none;cursor:pointer;width:100%;
+  }
+  .btn.ghost{background:var(--card2);border:1px solid var(--line);color:var(--txt)}
+
+  .status{font-size:13px;color:var(--dim);padding:14px 2px}
+  .status.err{color:#fca5a5}
+  .skel{height:150px;border-radius:var(--r);background:linear-gradient(100deg,#121822,#1a2331,#121822);background-size:200% 100%;animation:sh 1.2s infinite}
+  @keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+  .more-wrap{margin-top:14px}
+  .store-line{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .store-line:last-child{border-bottom:0}
+  .store-name{font-size:14px;font-weight:600}
+  .deal-link{font-size:12px;color:var(--accent2);text-decoration:none;border:1px solid #14532d;padding:5px 10px;border-radius:9px;white-space:nowrap}
+
+  .sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:40;display:none}
+  .sheet-bg.on{display:block}
+  .sheet{
+    position:fixed;inset-inline:0;bottom:0;z-index:41;
+    background:var(--card);border-top:1px solid var(--line);
+    border-radius:20px 20px 0 0;padding:14px 14px 24px;
+    max-height:82vh;overflow:auto;transform:translateY(102%);transition:transform .22s ease;
+    max-width:720px;margin:0 auto;
+  }
+  .sheet.on{transform:translateY(0)}
+  .sheet h3{font-size:16px;margin:0 0 2px}
+  .sheet .sub{margin:0 0 12px}
+  .grab{width:44px;height:4px;border-radius:99px;background:#334155;margin:0 auto 12px}
+  .note{font-size:11px;color:#64748b;margin-top:12px;line-height:1.6}
+  footer{margin-top:26px;font-size:11px;color:#475569;text-align:center;line-height:1.8}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo">70</div>
+      <div>
+        <h1>عروض وألعاب</h1>
+        <small>ألعاب مجانية وأرخص سعر — بتتحدث لوحدها</small>
+      </div>
+    </div>
+
+    <form class="search" id="searchForm" role="search" autocomplete="off">
+      <span class="search-ico icon-btn" aria-hidden="true">🔍</span>
+      <input id="q" type="search" inputmode="search" enterkeyhint="search"
+             placeholder="دوّر على لعبة (بالإنجليزي)…" aria-label="ابحث عن لعبة">
+      <button type="button" class="icon-btn" id="clearBtn" aria-label="مسح البحث" hidden>✕</button>
+    </form>
+
+    <div class="toolbar">
+      <button class="chip-btn" id="imgToggle" aria-pressed="true">الصور: مفعّلة</button>
+      <span class="meta" id="meta">…</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="freeSec">
+    <h2>ألعاب مجانية دلوقتي</h2>
+    <p class="sub" id="freeSub">من Epic Games — لسه بتتحمّل…</p>
+    <div class="grid" id="freeList"></div>
+    <div class="status" id="freeStatus"></div>
+
+    <div class="more-wrap">
+      <button class="chip-btn" id="moreFreeBtn">+ عروض مجانية تانية (itch.io / Steam / IndieGala)</button>
+      <div class="grid" id="moreFreeList" style="margin-top:12px"></div>
+      <div class="status" id="moreFreeStatus"></div>
+    </div>
+  </section>
+
+  <section id="priceSec" class="hidden">
+    <h2>أرخص سعر</h2>
+    <p class="sub" id="priceSub">بندوّر في المتاجر…</p>
+    <div class="grid" id="priceList"></div>
+    <div class="status" id="priceStatus"></div>
+  </section>
+
+  <footer>
+    البيانات من GamerPower (الألعاب المجانية) و CheapShark (الأسعار).<br>
+    الأسعار بالدولار، والجنيه تقريبي حسب سعر الصرف النهارده.
+  </footer>
+</main>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="أسعار اللعبة">
+  <div class="grab"></div>
+  <h3 id="sheetTitle">…</h3>
+  <p class="sub" id="sheetSub"></p>
+  <div id="sheetBody"></div>
+  <p class="note">الأرخص مش دايمًا المتجر الأنسب: فيه متاجر مابتشحنش لمصر، وفيه مفاتيح مناطق (Region locks).</p>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var GAMERPOWER = "https://www.gamerpower.com/api/giveaways";
+  var CHEAPSHARK = "https://www.cheapshark.com/api/1.0";
+  var FX_URL = "https://open.er-api.com/v6/latest/USD";
+
+  var LS = {
+    get: function(k,d){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+    set: function(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  };
+
+  function el(tag, cls, txt){
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt != null) n.textContent = txt;
+    return n;
+  }
+  function $(s){ return document.querySelector(s); }
+
+  /* ---------- network ---------- */
+  function getJSON(url, opts){
+    return fetch(url, opts).then(function(r){
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    });
+  }
+  function cached(key, ttl, fn){
+    var c = LS.get(key, null);
+    if (c && c.v != null && (Date.now() - c.t) < ttl) return Promise.resolve(c.v);
+    return fn().then(function(v){ LS.set(key, {t: Date.now(), v: v}); return v; })
+      .catch(function(e){ if (c && c.v != null) return c.v; throw e; });
+  }
+
+  /* ---------- helpers ---------- */
+  function usd(n){ return "\u2066$" + (Math.round(n*100)/100).toFixed(2).replace(/\.00$/,"") + "\u2069"; }
+
+  var fxRate = null, fxDone = false;
+  function loadFX(){
+    return cached("a70_fx_v1", 12*3600*1000, function(){ return getJSON(FX_URL); })
+      .then(function(d){
+        if (d && d.rates && d.rates.EGP) fxRate = d.rates.EGP;
+        fxDone = true;
+        if (fxRate) rerender();
+        return fxRate;
+      }).catch(function(){ return null; });
+  }
+  function egp(usdVal){
+    if (!fxRate || !isFinite(usdVal)) return "";
+    return "\u2066≈ " + Math.round(usdVal * fxRate) + " جنيه\u2069";
+  }
+
+  function arNum(n){ return String(n); }
+
+  function remainText(endDate){
+    if (!endDate || endDate === "N/A") return {txt:"مفتوح", cls:"ok"};
+    var end = new Date(String(endDate).replace(" ", "T") + "Z");
+    if (isNaN(end.getTime())) return {txt:"مفتوح", cls:"ok"};
+    var ms = end.getTime() - Date.now();
+    if (ms <= 0) return {txt:"خلص", cls:"hot"};
+    var d = Math.floor(ms/86400000);
+    var h = Math.floor((ms%86400000)/3600000);
+    var m = Math.floor((ms%3600000)/60000);
+    var txt;
+    if (d >= 1) txt = "باقي " + arNum(d) + (d === 1 ? " يوم" : (d === 2 ? " يومين" : (d <= 10 ? " أيام" : " يوم"))) + (h ? " و" + arNum(h) + " س" : "");
+    else if (h >= 1) txt = "باقي " + arNum(h) + " ساعة" + (m ? " و" + arNum(m) + " د" : "");
+    else txt = "باقي " + arNum(Math.max(m,1)) + " دقيقة";
+    var cls = ms < 24*3600*1000 ? "hot" : (ms < 3*86400000 ? "warn" : "ok");
+    return {txt: txt, cls: cls};
+  }
+
+  function cleanTitle(t){
+    return String(t || "")
+      .replace(/\s*\((Epic Games|Steam|itch\.?io|Indiegala|GOG|Stove|Humble Bundle|Microsoft|Prime Gaming|GOG\.com)\)\s*Giveaway\s*$/i, "")
+      .replace(/\s*Giveaway\s*$/i, "")
+      .replace(/\s*Key\s*$/i, "")
+      .trim();
+  }
+
+  function platformOf(g){
+    var p = String(g.platforms || "") + " " + String(g.title || "");
+    if (/epic/i.test(p)) return "Epic";
+    if (/steam/i.test(p)) return "Steam";
+    if (/itch/i.test(p)) return "itch.io";
+    if (/indiegala/i.test(p)) return "IndieGala";
+    if (/gog/i.test(p)) return "GOG";
+    if (/stove/i.test(p)) return "Stove";
+    if (/humble/i.test(p)) return "Humble";
+    if (/prime/i.test(p)) return "Prime";
+    if (/xbox|microsoft/i.test(p)) return "Xbox";
+    return "متجر";
+  }
+
+  /* ---------- images toggle ---------- */
+  var imagesOn = LS.get("a70_img", true) !== false;
+  function applyImages(){
+    document.body.classList.toggle("noimg", !imagesOn);
+    var b = $("#imgToggle");
+    b.textContent = imagesOn ? "الصور: مفعّلة" : "الصور: مقفولة";
+    b.setAttribute("aria-pressed", imagesOn ? "true" : "false");
+  }
+  function img(src, alt){
+    var box = el("div", "thumb");
+    if (imagesOn && src){
+      var im = document.createElement("img");
+      im.loading = "lazy"; im.decoding = "async"; im.referrerPolicy = "no-referrer";
+      im.alt = alt || "";
+      im.onerror = function(){ im.remove(); box.appendChild(el("div", "ph", "🎮")); };
+      im.src = src;
+      box.appendChild(im);
+    } else {
+      box.appendChild(el("div", "ph", "🎮"));
+    }
+    return box;
+  }
+
+  /* ---------- free games ---------- */
+  var freeLoaded = false;
+  function loadFree(){
+    var list = $("#freeList"), st = $("#freeStatus"), sub = $("#freeSub");
+    list.innerHTML = "";
+    for (var i=0;i<4;i++) list.appendChild(el("div","skel"));
+    st.textContent = ""; st.className = "status";
+    sub.textContent = "من Epic Games — لسه بتتحمّل…";
+
+    cached("a70_epic_v1", 3*3600*1000, function(){
+      return getJSON(GAMERPOWER + "?platform=epic-games-store&type=game");
+    }).then(function(data){
+      var arr = (Array.isArray(data) ? data : []).filter(function(g){
+        return g && g.status !== "Expired" && g.title;
+      });
+      arr.sort(function(a,b){
+        var da = a.end_date && a.end_date !== "N/A" ? Date.parse(a.end_date.replace(" ","T")+"Z") : Infinity;
+        var db = b.end_date && b.end_date !== "N/A" ? Date.parse(b.end_date.replace(" ","T")+"Z") : Infinity;
+        return da - db;
+      });
+      list.innerHTML = "";
+      if (!arr.length){
+        st.textContent = "مفيش ألعاب مجانية على Epic دلوقتي. جرّب تحديث الصفحة بعدين.";
+        sub.textContent = "";
+        return;
+      }
+      sub.textContent = arr.length + " لعبة مجانية على Epic — الأقرب للانتهاء الأول";
+      arr.forEach(function(g){ list.appendChild(freeCard(g)); });
+      freeLoaded = true;
+      stamp();
+    }).catch(function(e){
+      list.innerHTML = "";
+      st.className = "status err";
+      st.textContent = "مش عارف أجيب الألعاب المجانية دلوقتي (" + e.message + "). اتأكد من النت وجرّب تحديث.";
+      sub.textContent = "";
+    });
+  }
+
+  function freeCard(g){
+    var c = el("div", "card");
+    c.appendChild(img(g.image || g.thumbnail, cleanTitle(g.title)));
+    var r = remainText(g.end_date);
+    var thumb = c.querySelector(".thumb");
+    thumb.appendChild(el("span", "chip " + r.cls, r.txt));
+    thumb.appendChild(el("span", "chip store", platformOf(g)));
+
+    var body = el("div", "body");
+    body.appendChild(el("p", "name", cleanTitle(g.title)));
+
+    var line = el("div", "rowline");
+    var p = el("span", "price");
+    p.appendChild(el("span", "free-tag", "مجانًا"));
+    var worthNum = parseFloat(String(g.worth || "").replace(/[^0-9.]/g, ""));
+    if (g.worth && isFinite(worthNum) && worthNum > 0){
+      var s = document.createElement("small");
+      s.textContent = "قيمتها " + "\u2066" + g.worth + "\u2069" + (egp(worthNum) ? " • " + egp(worthNum) : "");
+      p.appendChild(s);
+    }
+    line.appendChild(p);
+    body.appendChild(line);
+
+    var a = document.createElement("a");
+    a.className = "btn"; a.href = g.open_giveaway_url || "#";
+    a.target = "_blank"; a.rel = "noopener noreferrer";
+    a.textContent = "خدها مجانًا";
+    body.appendChild(a);
+    c.appendChild(body);
+    return c;
+  }
+
+  /* ---------- other freebies ---------- */
+  var moreLoaded = false;
+  function loadMoreFree(){
+    var list = $("#moreFreeList"), st = $("#moreFreeStatus");
+    if (moreLoaded) return;
+    st.textContent = "بجيب العروض…"; st.className = "status";
+    cached("a70_all_v1", 6*3600*1000, function(){
+      return getJSON(GAMERPOWER + "?type=game");
+    }).then(function(data){
+      var now = Date.now();
+      var arr = (Array.isArray(data) ? data : []).filter(function(g){
+        if (!g || g.status === "Expired" || !g.title) return false;
+        if (/epic/i.test(String(g.platforms||""))) return false;
+        if (g.end_date && g.end_date !== "N/A"){
+          var t = Date.parse(g.end_date.replace(" ","T")+"Z");
+          if (!isNaN(t) && t < now) return false;
+        } else {
+          var pub = Date.parse(String(g.published_date||"").replace(" ","T")+"Z");
+          if (!isNaN(pub) && (now - pub) > 120*86400000) return false;
+        }
+        return true;
+      }).slice(0, 9);
+      list.innerHTML = "";
+      if (!arr.length){ st.textContent = "مفيش عروض تانية دلوقتي."; return; }
+      st.textContent = "";
+      arr.forEach(function(g){ list.appendChild(freeCard(g)); });
+      moreLoaded = true;
+    }).catch(function(e){
+      st.className = "status err";
+      st.textContent = "مش عارف أجيب العروض التانية (" + e.message + ").";
+    });
+  }
+
+  /* ---------- prices ---------- */
+  var storesMap = {};
+  function loadStores(){
+    if (Object.keys(storesMap).length) return Promise.resolve(storesMap);
+    return cached("a70_stores_v1", 7*86400000, function(){
+      return getJSON(CHEAPSHARK + "/stores");
+    }).then(function(arr){
+      (arr||[]).forEach(function(s){ storesMap[s.storeID] = s.storeName; });
+      return storesMap;
+    }).catch(function(){ return storesMap; });
+  }
+
+  var searchCache = {};
+  var searchToken = 0;
+  var lastQuery = "";
+
+  function runSearch(qRaw){
+    var q = qRaw.trim();
+    var priceSec = $("#priceSec"), freeSec = $("#freeSec");
+    var list = $("#priceList"), st = $("#priceStatus"), sub = $("#priceSub");
+    lastQuery = q;
+
+    if (q.length < 2){
+      priceSec.classList.add("hidden");
+      freeSec.classList.remove("hidden");
+      return;
+    }
+    priceSec.classList.remove("hidden");
+    freeSec.classList.add("hidden");
+    list.innerHTML = "";
+    st.className = "status"; st.textContent = "";
+    sub.textContent = "بندوّر عن \u201C" + q + "\u201D في المتاجر…";
+
+    var token = ++searchToken;
+    var key = q.toLowerCase();
+
+    var job = searchCache[key]
+      ? Promise.resolve(searchCache[key])
+      : getJSON(CHEAPSHARK + "/games?title=" + encodeURIComponent(q) + "&limit=24")
+          .then(function(d){ searchCache[key] = d; return d; });
+
+    job.then(function(data){
+      if (token !== searchToken) return;
+      var arr = Array.isArray(data) ? data : [];
+      list.innerHTML = "";
+      if (!arr.length){
+        st.textContent = "مفيش نتايج لـ \u201C" + q + "\u201D. جرّب الاسم بالإنجليزي أو اختصره (مثال: witcher بدل The Witcher 3).";
+        sub.textContent = "";
+        return;
+      }
+      sub.textContent = arr.length + " لعبة — دوس على أي واحدة تشوف سعرها في كل متجر";
+      arr.forEach(function(g){ list.appendChild(priceCard(g)); });
+    }).catch(function(e){
+      if (token !== searchToken) return;
+      st.className = "status err";
+      st.textContent = "البحث مش شغال دلوقتي (" + e.message + "). جرّب تحديث الصفحة، أو افتحها في Chrome.";
+      sub.textContent = "";
+    });
+  }
+
+  function priceCard(g){
+    var c = el("div", "card");
+    c.appendChild(img(g.thumb, g.external));
+    var body = el("div", "body");
+    body.appendChild(el("p", "name", g.external || g.internalName || "لعبة"));
+
+    var line = el("div", "rowline");
+    var p = el("span", "price");
+    var val = parseFloat(g.cheapest);
+    p.textContent = isFinite(val) ? usd(val) : "—";
+    if (isFinite(val) && egp(val)){
+      var s = document.createElement("small");
+      s.textContent = " " + egp(val);
+      p.appendChild(s);
+    }
+    line.appendChild(p);
+    body.appendChild(line);
+
+    var b = el("button", "btn ghost", "أسعار المتاجر");
+    b.type = "button";
+    b.addEventListener("click", function(){ openSheet(g); });
+    body.appendChild(b);
+    c.appendChild(body);
+    return c;
+  }
+
+  /* ---------- detail sheet ---------- */
+  var sheet = $("#sheet"), sheetBg = $("#sheetBg");
+  var currentGame = null, detailCache = {};
+
+  function closeSheet(){
+    sheet.classList.remove("on");
+    sheetBg.classList.remove("on");
+    currentGame = null;
+  }
+  sheetBg.addEventListener("click", closeSheet);
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeSheet(); });
+
+  function openSheet(g){
+    currentGame = g;
+    sheet.classList.add("on");
+    sheetBg.classList.add("on");
+    renderSheet(g);
+  }
+
+  function renderSheet(g){
+    $("#sheetTitle").textContent = g.external || g.internalName || "لعبة";
+    $("#sheetSub").textContent = "بجيب أسعار المتاجر…";
+    $("#sheetBody").innerHTML = "";
+
+    var job = detailCache[g.gameID]
+      ? Promise.resolve(detailCache[g.gameID])
+      : getJSON(CHEAPSHARK + "/games?id=" + encodeURIComponent(g.gameID))
+          .then(function(d){ detailCache[g.gameID] = d; return d; });
+
+    Promise.all([ job, loadStores() ]).then(function(res){
+      if (currentGame !== g) return;
+      var d = res[0] || {};
+      var deals = (d.deals || []).slice().sort(function(a,b){
+        return parseFloat(a.price) - parseFloat(b.price);
+      });
+      var body = $("#sheetBody");
+      body.innerHTML = "";
+
+      var cheapest = deals.length ? parseFloat(deals[0].price) : NaN;
+      var subTxt = [];
+      if (isFinite(cheapest)) subTxt.push("أرخص دلوقتي: " + usd(cheapest) + (egp(cheapest) ? " (" + egp(cheapest) + ")" : ""));
+      if (d.cheapestPriceEver && d.cheapestPriceEver.price){
+        var cp = parseFloat(d.cheapestPriceEver.price);
+        var dt = new Date(d.cheapestPriceEver.date * 1000);
+        subTxt.push("أقل سعر اتسجل: " + usd(cp) + (isNaN(dt.getTime()) ? "" : " في " + dt.toLocaleDateString("ar-EG")));
+      }
+      $("#sheetSub").textContent = subTxt.join(" • ");
+
+      if (!deals.length){
+        body.appendChild(el("p", "status", "مفيش عروض متاحة لهذه اللعبة دلوقتي."));
+        return;
+      }
+      deals.forEach(function(deal){
+        var row = el("div", "store-line");
+        var left = el("div");
+        var nm = el("div", "store-name", storesMap[deal.storeID] || ("متجر #" + deal.storeID));
+        left.appendChild(nm);
+        var info = el("div", "meta");
+        var pr = parseFloat(deal.price);
+        var rp = parseFloat(deal.retailPrice);
+        var txt = usd(pr);
+        if (isFinite(rp) && rp > pr) txt += " بدل " + usd(rp);
+        if (egp(pr)) txt += " • " + egp(pr);
+        info.textContent = txt;
+        left.appendChild(info);
+        row.appendChild(left);
+
+        var a = document.createElement("a");
+        a.className = "deal-link";
+        a.href = "https://www.cheapshark.com/redirect?dealID=" + deal.dealID;
+        a.target = "_blank"; a.rel = "noopener noreferrer";
+        a.textContent = "روح للمتجر";
+        row.appendChild(a);
+        body.appendChild(row);
+      });
+    }).catch(function(e){
+      $("#sheetSub").textContent = "مش عارف أجيب الأسعار (" + e.message + ").";
+    });
+  }
+
+  /* ---------- misc UI ---------- */
+  function rerender(){
+    if (lastQuery) runSearch(lastQuery);
+    if (currentGame) renderSheet(currentGame);
+    if (freeLoaded) loadFree();
+  }
+
+  function stamp(){
+    var d = new Date();
+    $("#meta").textContent = "آخر تحديث " + d.toLocaleTimeString("ar-EG", {hour:"2-digit", minute:"2-digit"});
+  }
+
+  var t = null;
+  var qEl = $("#q");
+  qEl.addEventListener("input", function(){
+    $("#clearBtn").hidden = !qEl.value;
+    clearTimeout(t);
+    t = setTimeout(function(){ runSearch(qEl.value); }, 420);
+  });
+  $("#searchForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    clearTimeout(t);
+    qEl.blur();
+    runSearch(qEl.value);
+  });
+  $("#clearBtn").addEventListener("click", function(){
+    qEl.value = ""; $("#clearBtn").hidden = true;
+    runSearch("");
+    qEl.focus();
+  });
+  $("#imgToggle").addEventListener("click", function(){
+    imagesOn = !imagesOn;
+    LS.set("a70_img", imagesOn);
+    applyImages();
+    loadFree();
+    if (moreLoaded) { moreLoaded = false; $("#moreFreeList").innerHTML = ""; $("#moreFreeStatus").textContent = ""; loadMoreFree(); }
+    if (qEl.value.trim().length >= 2) { searchCache = {}; runSearch(qEl.value); }
+  });
+  $("#moreFreeBtn").addEventListener("click", function(){
+    loadMoreFree();
+    this.disabled = true;
+    this.style.opacity = .5;
+  });
+
+  applyImages();
+  loadFX();
+  loadStores();
+  loadFree();
+
+  var params = new URLSearchParams(location.search);
+  if (params.get("q")){
+    qEl.value = params.get("q");
+    $("#clearBtn").hidden = false;
+    runSearch(qEl.value);
+  }
+
+  if ("serviceWorker" in navigator){
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("./sw.js").catch(function(){});
+    });
+  }
+})();
+</script>
+</body>
+</html>
