@@ -326,12 +326,14 @@ body{font-family:var(--font)}
   .app-icon{background:#0a0a0f !important;border-color:#141419 !important}
   .apps{border-top-color:rgba(255,255,255,.04) !important}
 
-  /* الإطار لعرض الشاشة كامل */
-  .apps{padding-left:0 !important;padding-right:0 !important}
-  .sec-head{padding-left:var(--pad);padding-right:var(--pad)}
-  .grid{padding-left:0;padding-right:0;grid-template-columns:1fr !important;gap:0}
-  .app-card{border-radius:0 !important;border-left:0 !important;border-right:0 !important;align-items:flex-start;text-align:start;min-height:0;padding:14px 20px}
-  .app-card h3{margin-top:6px !important;line-height:1.2 !important}
+  /* التطبيقات اتنين جنب بعض */
+  .apps{padding-left:var(--pad) !important;padding-right:var(--pad) !important}
+  .grid{padding:0 !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px !important}
+  .app-card{border-radius:12px !important;align-items:center;text-align:center;min-height:0;padding:16px 10px;gap:8px}
+  .app-card h3{margin-top:2px !important;line-height:1.25 !important;font-size:14px !important;overflow-wrap:anywhere}
+  .app-icon{width:76px !important;height:76px !important;border-radius:18px !important}
+  .app-icon.has-img img{border-radius:17px}
+  .app-card.side-left{align-items:center !important;text-align:center !important}
 </style>
 <style id="ed-theme">.neon-zone{overflow:hidden}.neon-zone .neon-move{animation:neonFall 20s linear infinite!important}@media (prefers-reduced-motion:reduce){.neon-zone .neon-move{animation:none!important}}</style><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"></head>
 <body>
